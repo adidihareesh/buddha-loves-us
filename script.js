@@ -1,4 +1,3 @@
-// ========== TAB SWITCHING ==========
 function showTab(tabId) {
     document.querySelectorAll(".tab").forEach(t => t.style.display = "none");
     document.getElementById(tabId).style.display = "block";
@@ -6,7 +5,6 @@ function showTab(tabId) {
     event.target.classList.add("active");
 }
 
-// ========== MARKET PRICES ==========
 fetch("price.json")
     .then(res => { if (!res.ok) throw new Error("Not found"); return res.json(); })
     .then(data => {
@@ -33,7 +31,6 @@ fetch("price.json")
         });
     });
 
-// ========== MARKETPLACE ==========
 let customerLoc = null;
 let farmers = [
     { name: "Ravi Kumar", crop: "Wheat", qty: 100, price: 25, contact: "9876543210", lat: 28.7041, lon: 77.1025 }, // Delhi
@@ -41,7 +38,6 @@ let farmers = [
     { name: "Mahesh", crop: "Tomato", qty: 200, price: 18, contact: "9988776655", lat: 17.3850, lon: 78.4867 }    // Hyderabad
 ];
 
-// Get location
 function setMyLocation(fromMap = false) {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(pos => {
@@ -54,7 +50,6 @@ function setMyLocation(fromMap = false) {
     } else alert("❌ Browser doesn’t support geolocation");
 }
 
-// Demo Mode
 function toggleDemo() {
     const demo = document.getElementById("demoMode").checked;
     if (demo) {
@@ -70,14 +65,12 @@ function toggleDemo() {
     }
 }
 
-// Distance calc
 function calcDist(lat1, lon1, lat2, lon2) {
     const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
     const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
     return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
 }
 
-// Render farmers
 function renderCrops() {
     const list = document.getElementById("cropList");
     const search = document.getElementById("cropSearch").value.toLowerCase();
@@ -101,7 +94,6 @@ function renderCrops() {
     document.getElementById("noCrops").style.display = shown ? "none" : "block";
 }
 
-// Add farmer listing
 function addCrop() {
     const n = document.getElementById("inName").value.trim();
     const q = parseFloat(document.getElementById("inQty").value);
@@ -116,7 +108,6 @@ function addCrop() {
     if (map) initMap();
 }
 
-// ========== MAP ==========
 let map = null, radiusCircle = null;
 function initMap() {
     if (!customerLoc) { alert("Set your location first"); return; }
@@ -124,23 +115,19 @@ function initMap() {
         map = L.map('map').setView([customerLoc.lat, customerLoc.lon], 6);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
     }
-    // Clear previous overlays
     map.eachLayer(l => {
         if (l instanceof L.Marker || l instanceof L.Circle) map.removeLayer(l);
     });
 
-    // User marker
     L.marker([customerLoc.lat, customerLoc.lon], {
         icon: L.icon({ iconUrl: "https://cdn-icons-png.flaticon.com/512/149/149071.png", iconSize: [32, 32] })
     }).addTo(map).bindPopup("📍 You are here");
 
-    // Radius circle
     const r = document.getElementById("radiusRange").value;
     radiusCircle = L.circle([customerLoc.lat, customerLoc.lon], {
         radius: r * 1000, color: "green", fillOpacity: 0.1
     }).addTo(map);
 
-    // Farmer pins
     farmers.forEach(f => {
         const dist = calcDist(customerLoc.lat, customerLoc.lon, f.lat, f.lon);
         const marker = L.marker([f.lat, f.lon]).addTo(map);
@@ -154,7 +141,6 @@ function updateRadius() {
     if (map) initMap();
 }
 
-// ========== SHOP ==========
 const shopItems = [
     { name: "Urea Fertilizer", cat: "Fertilizer", price: 600 },
     { name: "Neem Pesticide", cat: "Pesticide", price: 300 },
@@ -166,6 +152,7 @@ function renderShop() {
     const list = document.getElementById("shopList");
     const search = document.getElementById("shopSearch").value.toLowerCase();
     const cat = document.getElementById("shopCat").value;
+    const certifiedOnly = document.getElementById("certifiedOnly").checked;
     list.innerHTML = "";
     shopItems.filter(i => (cat === "All" || i.cat === cat) && i.name.toLowerCase().includes(search)).forEach(i => {
         const div = document.createElement("div");
@@ -177,7 +164,6 @@ function renderShop() {
 }
 function buyItem(name, price) { alert(`🛒 Confirmed purchase: ${name} for ₹${price}`); }
 
-// ========== FORUM ==========
 let forumQ = [
     { q: "How to control pests in wheat?", replies: ["Use neem-based spray", "Try pheromone traps"] },
     { q: "Best fertilizer for rice?", replies: ["Urea with zinc supplement"] }
@@ -207,7 +193,6 @@ function addReply(i) {
     if (inp.value.trim()) { forumQ[i].replies.push(inp.value.trim()); inp.value = ""; renderForum(); }
 }
 
-// ========== KNOWLEDGE HUB ==========
 const knowledge = [
     { title: "Govt Scheme – PM-KISAN", link: "https://pmkisan.gov.in/", desc: "Financial support of ₹6000/year for farmers." },
     { title: "Fertilizer Use Guide", link: "https://icar.org.in", desc: "ICAR guide to balanced fertilizer application." },
@@ -224,9 +209,8 @@ function renderKnowledge() {
     <a href="${k.link}" target="_blank"><button class="primary">Read More</button></a>`;
         list.appendChild(div);
     });
-    // Example historical + real-time data
     const priceData = {
-        Wheat: [2000, 2100, 2200, 2150, 2250], // prices over years
+        Wheat: [2000, 2100, 2200, 2150, 2250],
         Rice: [3000, 3050, 3100, 3200, 3150],
         Tomato: [1500, 1700, 1800, 1800, 1900],
         Onion: [2200, 2300, 2500, 2400, 2450]
@@ -268,7 +252,6 @@ function renderKnowledge() {
 
 }
 
-// INIT
 renderCrops();
 renderShop();
 renderForum();

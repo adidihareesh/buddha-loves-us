@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Farm2Home – Direct from Farmers</title>
 
-  <!-- Styles -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Leaflet Map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <!-- Chart.js for market price graph -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
   <header>🌾 Farm2Home – Fresh Produce, Direct from Farmers</header>
 
@@ -28,7 +27,6 @@
   </nav>
 
   <main>
-    <!-- DASHBOARD -->
     <section id="dashboard" class="tab">
       <h2>Dashboard</h2>
       <div class="grid">
@@ -49,7 +47,6 @@
       </div>
     </section>
 
-    <!-- MARKETPLACE -->
     <section id="market" class="tab" style="display:none">
       <div class="row" style="justify-content:space-between">
         <h2>Marketplace</h2>
@@ -57,7 +54,8 @@
       </div>
       <p id="userLocText" class="small">Your location: not set</p>
 
-      <input id="cropSearch" type="text" placeholder="🔎 Search crops…" oninput="renderCrops()" style="width:100%;max-width:420px;margin:10px 0 14px"/>
+      <input id="cropSearch" type="text" placeholder="🔎 Search crops…" oninput="renderCrops()"
+        style="width:100%;max-width:420px;margin:10px 0 14px" />
 
       <div id="cropList" class="grid"></div>
       <p id="noCrops" class="small" style="display:none">No matching listings.</p>
@@ -66,18 +64,17 @@
         <h3>👨‍🌾 Add Your Produce</h3>
         <div class="row">
           <input id="inName" placeholder="Crop name" />
-          <input id="inQty" type="number" placeholder="Qty (kg)" style="max-width:140px"/>
-          <input id="inPrice" type="number" placeholder="₹ per kg" style="max-width:140px"/>
-          <input id="inContact" placeholder="Phone/WhatsApp"/>
-          <input id="inLat" type="number" step="any" placeholder="Latitude"/>
-          <input id="inLon" type="number" step="any" placeholder="Longitude"/>
+          <input id="inQty" type="number" placeholder="Qty (kg)" style="max-width:140px" />
+          <input id="inPrice" type="number" placeholder="₹ per kg" style="max-width:140px" />
+          <input id="inContact" placeholder="Phone/WhatsApp" />
+          <input id="inLat" type="number" step="any" placeholder="Latitude" />
+          <input id="inLon" type="number" step="any" placeholder="Longitude" />
           <button class="primary" onclick="addCrop()">Add Listing</button>
         </div>
         <p class="small">Tip: Use your phone’s GPS for accurate lat/lon.</p>
       </div>
     </section>
 
-    <!-- MAP VIEW -->
     <section id="mapview" class="tab" style="display:none">
       <div class="row" style="justify-content:space-between">
         <h2>Map – Farmers Near You</h2>
@@ -91,26 +88,30 @@
       <div id="map" class="card" style="padding:0;margin-top:10px"></div>
     </section>
 
-    <!-- INPUT SHOP -->
     <section id="shop" class="tab" style="display:none">
       <h2>Input Shop</h2>
       <div class="row">
-        <input id="shopSearch" placeholder="🔎 Search products…" oninput="renderShop()"/>
+        <input id="shopSearch" placeholder="🔎 Search products…" oninput="renderShop()" />
         <select id="shopCat" onchange="renderShop()">
-          <option>All</option><option>Seeds</option><option>Fertilizer</option>
-          <option>Pesticide</option><option>Tools</option>
+          <option>All</option>
+          <option>Seeds</option>
+          <option>Fertilizer</option>
+          <option>Pesticide</option>
+          <option>Tools</option>
         </select>
       </div>
+      <label><input type="checkbox" id="certifiedOnly" onchange="renderShop()"> Show only certified items</label>
       <div id="shopList" class="grid" style="margin-top:12px"></div>
     </section>
+    <div id="shopList" class="grid" style="margin-top:12px"></div>
+    </section>
 
-    <!-- FORUM -->
     <section id="forum" class="tab" style="display:none">
       <h2>Forum</h2>
       <div class="card">
         <form id="askForm" onsubmit="ask(event)">
           <div class="row">
-            <input id="askInput" placeholder="Ask a question…" required style="flex:1"/>
+            <input id="askInput" placeholder="Ask a question…" required style="flex:1" />
             <button class="primary" type="submit">Post</button>
           </div>
         </form>
@@ -118,55 +119,52 @@
       <div id="forumList" class="grid" style="margin-top:12px"></div>
     </section>
 
-    <!-- KNOWLEDGE HUB -->
     <section id="knowledge" class="tab" style="display:none">
       <h2>📚 Knowledge Hub</h2>
       <div class="grid" id="knowledgeList"></div>
     </section>
   </main>
 
-  <!-- Script -->
   <script src="script.js"></script>
   <script>
-    // Tab switching
-    function showTab(tabId){
-      document.querySelectorAll(".tab").forEach(t=>t.style.display="none");
-      document.getElementById(tabId).style.display="block";
-      document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    function showTab(tabId) {
+      document.querySelectorAll(".tab").forEach(t => t.style.display = "none");
+      document.getElementById(tabId).style.display = "block";
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
       event.target.classList.add("active");
     }
 
-    // === Market Price Trend Chart ===
     const priceData = {
       Wheat: [2000, 2100, 2200, 2150, 2250],
       Rice: [3000, 3050, 3100, 3200, 3150],
       Tomato: [1500, 1700, 1800, 1800, 1900],
       Onion: [2200, 2300, 2500, 2400, 2450]
     };
-    const years = ["2019","2020","2021","2022","2023"];
+    const years = ["2019", "2020", "2021", "2022", "2023"];
     const ctx = document.getElementById('marketChart').getContext('2d');
-    new Chart(ctx,{
-      type:'line',
-      data:{
+    new Chart(ctx, {
+      type: 'line',
+      data: {
         labels: years,
-        datasets: Object.keys(priceData).map((crop,i)=>({
+        datasets: Object.keys(priceData).map((crop, i) => ({
           label: crop,
           data: priceData[crop],
-          borderColor: ['#16a34a','#22c55e','#f59e0b','#ef4444'][i],
-          backgroundColor:'transparent',
-          tension:0.3,
-          fill:false
+          borderColor: ['#16a34a', '#22c55e', '#f59e0b', '#ef4444'][i],
+          backgroundColor: 'transparent',
+          tension: 0.3,
+          fill: false
         }))
       },
-      options:{
-        responsive:true,
-        plugins:{legend:{position:'top'}, title:{display:true,text:'Crop Price Trends (₹ per quintal)'}},
-        scales:{
-          y:{beginAtZero:false, title:{display:true, text:'Price (₹)'}},
-          x:{title:{display:true,text:'Year'}}
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'top' }, title: { display: true, text: 'Crop Price Trends (₹ per quintal)' } },
+        scales: {
+          y: { beginAtZero: false, title: { display: true, text: 'Price (₹)' } },
+          x: { title: { display: true, text: 'Year' } }
         }
       }
     });
   </script>
 </body>
+
 </html>
