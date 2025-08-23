@@ -1,0 +1,6 @@
+[
+  { "crop": "Wheat", "market": "Delhi", "price": 2400 },
+  { "crop": "Rice", "market": "Bengaluru", "price": 3200 },
+  { "crop": "Tomato", "market": "Pune", "price": 1800 },
+  { "crop": "Onion", "market": "Nashik", "price": 2200 }
+]
