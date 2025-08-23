@@ -1,102 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Buddha loves us</title>
+  <title>Farm2Home - Direct from Farmers</title>
+
+  <!-- Chart.js for graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <style>
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #f9fafb;
-      color: #1f2937;
-    }
-    header {
-      background: #d50798;
-      color: white;
-      padding: 1rem;
-      font-weight: bold;
-      font-size: 1.25rem;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    nav {
-      display: flex;
-      background: white;
-      border-bottom: 1px solid #e5e7eb;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      overflow-x: auto;
-    }
-    nav button {
-      flex: 1;
-      padding: 0.75rem 1rem;
-      background: none;
-      border: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #4b5563;
-      cursor: pointer;
-      transition: color 0.2s, border-bottom 0.2s;
-      border-bottom: 2px solid transparent;
-    }
-    nav button.active {
-      color: #16a34a;
-      border-bottom-color: #16a34a;
-    }
-    nav button:hover {
-      color: #16a34a;
-    }
-    main {
-      padding: 1.5rem;
-    }
-    h2 {
-      font-size: 1.25rem;
-      font-weight: bold;
-      margin-bottom: 1rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: white;
-      border-radius: 1rem;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      padding: 1rem;
-      margin-bottom: 1rem;
-    }
-    form input {
-      padding: 0.4rem;
-      margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    form button {
-      padding: 0.4rem 0.8rem;
-      background: #16a34a;
-      color: white;
-      border: none;
-      border-radius: 0.5rem;
-      cursor: pointer;
-    }
-    form button:hover {
-      background: #15803d;
-    }
-    .bid-form input {
-      width: 100px;
-    }
-    .listing-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .highest-bid {
-      font-weight: bold;
-      color: #16a34a;
-    }
+    body { margin:0; font-family:"Segoe UI",sans-serif; background:#f0fdf4; color:#1f2937; }
+    header { background:linear-gradient(90deg,#16a34a,#22c55e); color:white; padding:1rem 2rem; font-weight:bold; font-size:1.5rem; box-shadow:0 2px 6px rgba(0,0,0,0.15); text-align:center; }
+    nav { display:flex; background:white; border-bottom:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,0.05); overflow-x:auto; }
+    nav button { flex:1; padding:1rem; background:none; border:none; font-size:1rem; font-weight:600; color:#4b5563; cursor:pointer; transition:0.2s; border-bottom:3px solid transparent; }
+    nav button.active { color:#16a34a; border-bottom-color:#16a34a; }
+    nav button:hover { color:#15803d; }
+    main { padding:2rem; }
+    h2 { font-size:1.5rem; font-weight:bold; margin-bottom:1rem; color:#065f46; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .card { background:white; border-radius:1rem; box-shadow:0 4px 8px rgba(0,0,0,0.05); padding:1.25rem; transition:transform 0.2s; }
+    .card:hover { transform:translateY(-4px); }
+    form input, form select { padding:0.5rem; margin:0.3rem 0.5rem 0.5rem 0; border-radius:0.5rem; border:1px solid #d1d5db; }
+    form button { padding:0.5rem 1rem; background:#16a34a; color:white; border:none; border-radius:0.5rem; cursor:pointer; font-weight:bold; }
+    form button:hover { background:#15803d; }
+    .listing-header { display:flex; justify-content:space-between; align-items:center; }
+    .contact-btn { background:#22c55e; color:white; padding:0.4rem 0.8rem; border:none; border-radius:0.5rem; cursor:pointer; }
+    .answer { margin-left:1rem; padding:0.3rem 0.5rem; background:#f0fdf4; border-left:3px solid #16a34a; border-radius:0.25rem; margin-bottom:0.5rem; }
+    .reply { margin-left:2.5rem; font-size:0.9rem; background:#ecfdf5; padding:0.3rem 0.5rem; border-left:2px dashed #16a34a; border-radius:0.25rem; margin-bottom:0.3rem; }
+    .reply-form { margin-left:2.5rem; margin-top:0.3rem; }
+    .reply-btn { background:none; border:none; color:#16a34a; cursor:pointer; font-size:0.85rem; }
+    footer { margin-top:2rem; padding:1rem; text-align:center; background:#f9fafb; font-size:0.9rem; color:#6b7280; }
   </style>
 </head>
 <body>
-  <header>Buddha loves us</header>
+  <header>🌾 Farm2Home - Fresh Produce, Direct from Farmers</header>
 
   <nav>
     <button class="active" onclick="showTab('home')">Home</button>
@@ -107,48 +44,95 @@
   </nav>
 
   <main>
+    <!-- Dashboard -->
     <section id="home" class="tab">
       <h2>Dashboard</h2>
       <div class="grid">
-        <div class="card">*insert market prices*</div>
-        <div class="card">*insert weather and alerts*</div>
-        <div class="card">*insert pinned actions*</div>
+        <div class="card">
+          <h3>📊 Live Market Prices</h3>
+          <ul id="marketPrices"><li>Loading prices...</li></ul>
+        </div>
+        <div class="card">
+          <h3>⛅ Weather</h3>
+          <p><strong>City:</strong> Bengaluru</p>
+          <p>🌤️ 28°C | Clear skies</p>
+          <p>💨 Wind: 5 km/h</p>
+          <p>⚠️ Alert: No severe warnings</p>
+        </div>
+        <div class="card">
+          <h3>📈 Price Trends</h3>
+          <canvas id="priceChart"></canvas>
+        </div>
       </div>
     </section>
 
+    <!-- Marketplace -->
     <section id="marketplace" class="tab" style="display:none">
       <h2>Marketplace</h2>
+      <input type="text" id="marketSearch" placeholder="🔎 Search crops..." oninput="renderCrops()" style="padding:0.5rem; margin-bottom:1rem; width:100%; max-width:400px; border-radius:0.5rem; border:1px solid #d1d5db;"/>
       <div class="card">
-        <h3>Add a Crop</h3>
+        <h3>👨‍🌾 Farmer: Add Produce</h3>
         <form id="addCropForm">
           <input type="text" id="cropName" placeholder="Crop name" required />
           <input type="number" id="cropQty" placeholder="Quantity (kg)" required />
-          <input type="number" id="cropPrice" placeholder="Base price ₹" required />
-          <button type="submit">Add Crop</button>
+          <input type="number" id="cropPrice" placeholder="Price per kg ₹" required />
+          <input type="text" id="farmerContact" placeholder="Contact (Phone/WhatsApp)" required />
+          <button type="submit">Add Listing</button>
         </form>
       </div>
       <div id="cropList" class="card">
-        <p id="noListings">No listings yet. Add your first crop!</p>
+        <p id="noListings">No listings yet. Farmers can add their produce above.</p>
       </div>
     </section>
 
+    <!-- Input Shop -->
     <section id="shop" class="tab" style="display:none">
-      <h2>Input Shop</h2>
-      <div class="card">[TODO: farm inputs shop]</div>
+      <h2>🛒 Input Shop</h2>
+      <input type="text" id="shopSearch" placeholder="🔎 Search products..." oninput="renderShop()" style="padding:0.5rem; margin:0.5rem 0; width:100%; max-width:400px; border-radius:0.5rem; border:1px solid #d1d5db;"/>
+      <select id="shopCategory" onchange="renderShop()" style="padding:0.5rem; margin-bottom:1rem; border-radius:0.5rem; border:1px solid #d1d5db;">
+        <option value="All">All Categories</option>
+        <option value="Seeds">Seeds</option>
+        <option value="Fertilizer">Fertilizers</option>
+        <option value="Pesticide">Pesticides</option>
+        <option value="Tools">Tools</option>
+      </select>
+      <div class="grid" id="shopList"></div>
     </section>
 
+    <!-- Knowledge Hub -->
     <section id="knowledge" class="tab" style="display:none">
       <h2>Knowledge Hub</h2>
-      <div class="card">[TODO: knowledge bank]</div>
+      <div class="card">
+        <h3>🌾 Resources</h3>
+        <ul>
+          <li><a href="https://www.iaea.org/topics/improving-soil-fertility">How to Improve Soil Fertility</a>
+                    </li>
+                    <li><a href="https://vlsci.com/blog/water-conservation-in-agriculture/">Water-Saving Techniques</a>
+                    </li>
+                    <li><a href="https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles">Pest
+                            Management Guide</a></li>
+        </ul>
+      </div>
     </section>
 
+    <!-- Forums -->
     <section id="forums" class="tab" style="display:none">
       <h2>Forums</h2>
-      <div class="card">[TODO: forum]</div>
+      <div class="card">
+        <h3>📝 Post a New Question</h3>
+        <form id="newQuestionForm">
+          <input type="text" id="newQuestionInput" placeholder="Type your question here..." required />
+          <button type="submit">Post</button>
+        </form>
+      </div>
+      <div class="card" id="forumList"></div>
     </section>
   </main>
 
+  <footer>© 2025 Farm2Home | Built for Hackathons 🌟</footer>
+
   <script>
+    // Tab navigation
     function showTab(tabId) {
       document.querySelectorAll("main .tab").forEach(tab => {
         tab.style.display = (tab.id === tabId) ? "block" : "none";
@@ -158,67 +142,154 @@
       });
     }
 
+    // Marketplace
     const cropList = document.getElementById("cropList");
     const noListings = document.getElementById("noListings");
     const addCropForm = document.getElementById("addCropForm");
-
     let crops = [];
 
     addCropForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("cropName").value;
       const qty = document.getElementById("cropQty").value;
-      const basePrice = parseFloat(document.getElementById("cropPrice").value);
+      const price = parseFloat(document.getElementById("cropPrice").value);
+      const contact = document.getElementById("farmerContact").value;
 
-      const crop = {
-        id: Date.now(),
-        name,
-        qty,
-        basePrice,
-        highestBid: basePrice
-      };
+      const crop = { id: Date.now(), name, qty, price, contact };
       crops.push(crop);
       addCropForm.reset();
       renderCrops();
     });
 
     function renderCrops() {
+      const searchTerm = document.getElementById("marketSearch").value.toLowerCase();
       cropList.innerHTML = "";
-      if (crops.length === 0) {
+      const filteredCrops = crops.filter(crop => crop.name.toLowerCase().includes(searchTerm));
+      if (filteredCrops.length === 0) {
         cropList.appendChild(noListings);
         noListings.style.display = "block";
         return;
       }
       noListings.style.display = "none";
-      crops.forEach(crop => {
+      filteredCrops.forEach(crop => {
         const div = document.createElement("div");
         div.className = "card";
         div.innerHTML = `
           <div class="listing-header">
             <span><strong>${crop.name}</strong> (${crop.qty} kg)</span>
-            <span class="highest-bid">Highest Bid: ₹${crop.highestBid}</span>
+            <span>₹${crop.price}/kg</span>
           </div>
-          <p>Base Price: ₹${crop.basePrice}</p>
-          <form class="bid-form" onsubmit="placeBid(event, ${crop.id})">
-            <input type="number" step="1" min="${crop.highestBid + 1}" placeholder="Your bid ₹" required />
-            <button type="submit">Bid</button>
-          </form>
+          <p>📞 Contact: ${crop.contact}</p>
+          <button class="contact-btn" onclick="contactFarmer('${crop.contact}')">Contact Farmer</button>
         `;
         cropList.appendChild(div);
       });
     }
 
-    function placeBid(event, cropId) {
-      event.preventDefault();
-      const bidAmount = parseFloat(event.target.querySelector("input").value);
-      const crop = crops.find(c => c.id === cropId);
-      if (bidAmount > crop.highestBid) {
-        crop.highestBid = bidAmount;
-        renderCrops();
-      } else {
-        alert("Your bid must be higher than the current highest bid!");
+    function contactFarmer(contact) { alert("Contact this farmer directly at: " + contact); }
+
+    // Shop
+    const shopItems = [
+      { name: "Hybrid Tomato Seeds (100g)", category: "Seeds", price: 150, contact: "AgroMart Store" },
+      { name: "Organic Fertilizer (5kg)", category: "Fertilizer", price: 300, contact: "GreenGrow Ltd." },
+      { name: "Neem Oil Pesticide (1L)", category: "Pesticide", price: 250, contact: "FarmCare Supplies" },
+      { name: "Drip Irrigation Kit", category: "Tools", price: 1200, contact: "WaterSave Co." },
+      { name: "Onion Seeds (200g)", category: "Seeds", price: 200, contact: "AgroMart Store" },
+      { name: "Tractor Spare Parts", category: "Tools", price: 2500, contact: "AgriTech Hub" }
+    ];
+
+    function renderShop() {
+      const shopList = document.getElementById("shopList");
+      const searchTerm = document.getElementById("shopSearch").value.toLowerCase();
+      const category = document.getElementById("shopCategory").value;
+
+      shopList.innerHTML = "";
+      const filteredItems = shopItems.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(searchTerm);
+        const matchesCategory = category === "All" || item.category === category;
+        return matchesSearch && matchesCategory;
+      });
+
+      if (filteredItems.length === 0) {
+        shopList.innerHTML = `<p>No items match your search.</p>`;
+        return;
       }
+
+      filteredItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <h3>${item.name}</h3>
+          <p>📦 Category: ${item.category}</p>
+          <p>💰 Price: ₹${item.price}</p>
+          <p>🏪 Seller: ${item.contact}</p>
+          <button class="contact-btn" onclick="buyItem('${item.name}', ${item.price}, '${item.contact}')">Buy Now</button>
+        `;
+        shopList.appendChild(div);
+      });
     }
+
+    function buyItem(name, price, seller) { alert(`🛒 You are buying ${name} for ₹${price} from ${seller}`); }
+    renderShop();
+
+    // Market Prices (mock JSON)
+    fetch("prices.json").then(res => res.json()).then(data => {
+      const list = document.getElementById("marketPrices");
+      list.innerHTML = "";
+      data.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.crop} - ₹${item.price}/quintal @ ${item.market}`;
+        list.appendChild(li);
+      });
+    });
+
+    // Price Chart (demo)
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    new Chart(ctx, { type:'line', data:{ labels:["Jan","Feb","Mar","Apr","May"], datasets:[{ label:'Wheat Price (₹/quintal)', data:[2200,2300,2400,2500,2600], borderColor:'#16a34a', backgroundColor:'rgba(22,163,74,0.2)', fill:true, tension:0.4 }] }, options:{ responsive:true, plugins:{ legend:{ display:false } } } });
+
+    // Forums
+    let forumData = [
+      { id:1, question:"How do I protect my tomatoes from pests?", answers:[ { text:"Use neem oil spray twice a week 🌱", replies:["Yes, it worked for me too!"] }, { text:"Try installing yellow sticky traps.", replies:[] } ] },
+      { id:2, question:"Is drip irrigation worth the cost for small farms?", answers:[ { text:"Yes, it saves water and improves yield 💧", replies:[] }, { text:"If land is less than 1 acre, costs may be high.", replies:["Agree, but subsidies help."] } ] }
+    ];
+
+    function renderForum() {
+      const forumList = document.getElementById("forumList");
+      forumList.innerHTML = "";
+      forumData.forEach(thread => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <p><strong>Q:</strong> ${thread.question}</p>
+          <div style="margin-left:1rem; margin-top:0.5rem;">
+            ${thread.answers.map((ans,i)=>`
+              <div class="answer">
+                ✅ ${ans.text}
+                <button class="reply-btn" onclick="toggleReplyForm(${thread.id},${i})">💬 Reply</button>
+                <div>${ans.replies.map(rep=>`<div class="reply">↳ ${rep}</div>`).join("")}</div>
+                <form id="replyForm-${thread.id}-${i}" class="reply-form" style="display:none;" onsubmit="addReply(event,${thread.id},${i})">
+                  <input type="text" placeholder="Write a reply..." required />
+                  <button type="submit">Post</button>
+                </form>
+              </div>
+            `).join("")}
+          </div>
+          <form onsubmit="addAnswer(event,${thread.id})" style="margin-top:0.5rem;">
+            <input type="text" placeholder="Write your answer..." required />
+            <button type="submit">Answer</button>
+          </form>
+        `;
+        forumList.appendChild(div);
+      });
+    }
+
+    function toggleReplyForm(threadId,ansIndex){ const form=document.getElementById(`replyForm-${threadId}-${ansIndex}`); form.style.display=form.style.display==="none"?"block":"none"; }
+    function addAnswer(e,threadId){ e.preventDefault(); const input=e.target.querySelector("input"); const answer=input.value; const thread=forumData.find(t=>t.id===threadId); thread.answers.push({ text:answer, replies:[] }); input.value=""; renderForum(); }
+    function addReply(e,threadId,ansIndex){ e.preventDefault(); const input=e.target.querySelector("input"); const reply=input.value; const thread=forumData.find(t=>t.id===threadId); thread.answers[ansIndex].replies.push(reply); input.value=""; renderForum(); }
+
+    const newQuestionForm=document.getElementById("newQuestionForm");
+    newQuestionForm.addEventListener("submit",(e)=>{ e.preventDefault(); const questionText=document.getElementById("newQuestionInput").value; forumData.push({ id:Date.now(), question:questionText, answers:[] }); document.getElementById("newQuestionInput").value=""; renderForum(); });
+    renderForum();
   </script>
 </body>
 </html>
